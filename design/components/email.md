@@ -37,6 +37,18 @@ domain with `isIdn`. An address literal ends with `]` and a domain can't,
 so the domain is what's after the last `@` when the value doesn't end
 with `]`.
 
+A U-label has to have a non-ASCII character (RFC 5890, section 2.3.2.1),
+and the grammar requires one. That keeps `sub-domain`'s two alternatives
+from matching the same label. In 1.2.0 an ASCII label matched both, so a
+domain that didn't match was tried every way its labels could, which
+doubled the time for each label. A 54-character value took seconds.
+`src/email.test.js` checks that it doesn't come back.
+
+Rejected: replacing `sub-domain` with a `U-label` that includes ASCII
+labels. It matches the same values, but `@hyperjump/abnf` doesn't let a
+rule be redefined, so RFC 5321's rules couldn't be spliced in as they
+are.
+
 ## Diagnosing
 
 The diagnosis reads the local part, the `@`, and the domain. A domain's

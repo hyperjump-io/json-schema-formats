@@ -169,7 +169,10 @@ const idnMailboxRules = `
   qtextSMTP      =/ UTF8-non-ascii
 
   ; A U-label is checked with UTS #46. This matches what it can have.
-  U-label        = U-let-dig [U-ldh-str]
+  ; It has to have a non-ASCII character. Otherwise, an ASCII label
+  ; would match both of sub-domain's alternatives, and a domain that
+  ; doesn't match would take exponential time.
+  U-label        = [Let-dig *( Let-dig / "-" )] ucschar [U-ldh-str]
   U-let-dig      = ALPHA / DIGIT / ucschar
   U-ldh-str      = *( U-let-dig / "-" ) U-let-dig
 
