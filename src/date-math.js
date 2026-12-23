@@ -41,21 +41,10 @@ export const hasLeapSecond = (date) => {
     && date.getUTCMinutes() === 59;
 };
 
+// The leap seconds the IERS published: https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat. Its first row, 1972-01-01,
+// is the initial difference from TAI, not a leap second. The adjustments to UTC before 1972 aren't leap seconds either.
+// They changed its rate or stepped it by a fraction of a second.
 const leapSecondDates = new Set([
-  "1960-12-31",
-  "1961-07-31",
-  "1961-12-31",
-  "1963-10-31",
-  "1963-12-31",
-  "1964-03-31",
-  "1964-08-31",
-  "1964-12-31",
-  "1965-02-28",
-  "1965-06-30",
-  "1965-08-31",
-  "1965-12-31",
-  "1968-01-31",
-  "1971-12-31",
   "1972-06-30",
   "1972-12-31",
   "1973-12-31",

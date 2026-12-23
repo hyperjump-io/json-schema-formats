@@ -40,6 +40,14 @@ list of leap seconds in `src/date-math.js`, in UTC, after applying the
 offset. Only a second that starts with `6` is checked, since `60` is the
 only one. It's `nonexistent-leap-second` when it fails.
 
+The list is the 27 leap seconds the IERS published
+(https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat), from 1972-06-30
+to 2016-12-31. RFC 3339's Appendix D starts at the same one.
+
+Rejected: including the adjustments made to UTC before 1972, which 1.2.0
+did. They changed UTC's rate or stepped it by a fraction of a second, so
+none of them is a leap second.
+
 `time` has no date, so a leap second can't be checked, and `isTime`
 rejects one. Its pattern has `time-second` without `60`. The JSON Schema
 Test Suite agrees from v1. Its tests that expect some leap seconds to be

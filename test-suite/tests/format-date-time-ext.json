@@ -141,6 +141,18 @@
                     "comment": "RFC 9557 section 4.1: date-time-ext = date-time suffix, so the part before the suffix must be a valid RFC 3339 date-time. February 30 doesn't exist. Syntactic validation only.",
                     "data": "2022-02-30T00:14:07Z[Europe/London]",
                     "valid": false
+                },
+                {
+                    "description": "a valid date-time-ext with the first published leap second",
+                    "comment": "The first leap second in the IERS's list, and in RFC 3339 appendix D",
+                    "data": "1972-06-30T23:59:60Z",
+                    "valid": true
+                },
+                {
+                    "description": "an invalid date-time-ext with an adjustment to UTC before the first leap second",
+                    "comment": "UTC was stepped by about 0.108 seconds at the end of 1971, which wasn't a leap second",
+                    "data": "1971-12-31T23:59:60Z",
+                    "valid": false
                 }
             ]
         }
