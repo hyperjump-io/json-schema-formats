@@ -68,11 +68,24 @@ export class InvalidSfTokenError extends FormatError {
   }
 }
 
-/**
- * @type API.isSfBinary
- * @function
- */
-export const isSfBinary = RegExp.prototype.test.bind(sfBinaryPattern);
+/** @type API.isSfBinary */
+export const isSfBinary = (binary) => {
+  if (!sfBinaryPattern.test(binary)) {
+    return false;
+  }
+
+  const paddingStart = binary.indexOf("=");
+  const end = binary.length - 1;
+  const dataEnd = paddingStart === -1 ? end : paddingStart;
+
+  return hasValidBase64Length(dataEnd - 1, end - dataEnd);
+};
+
+/** @type (dataLength: number, paddingLength: number) => boolean */
+const hasValidBase64Length = (dataLength, paddingLength) => {
+  const remainder = dataLength % 4;
+  return remainder !== 1 && paddingLength <= (4 - remainder) % 4;
+};
 
 /** @type API.assertSfBinary */
 export const assertSfBinary = (binary) => {
@@ -284,7 +297,16 @@ const diagnoseSfBinary = (binary) => {
   }
 
   const result = end("byte sequence")(binary, paddingEnd + 1);
-  return isProblem(result) ? result : undefined;
+  if (isProblem(result)) {
+    return result;
+  }
+
+  if (!hasValidBase64Length(dataEnd - 1, paddingEnd - dataEnd)) {
+    if ((dataEnd - 1) % 4 === 1) {
+      return problem("invalid-value", "byte sequence", dataEnd - 1, dataEnd, "base64 has an incomplete final group");
+    }
+    return problem("invalid-value", "byte sequence", dataEnd, paddingEnd, "base64 has excess padding");
+  }
 };
 
 /** @type (boolean: string) => Problem | undefined */
