@@ -206,7 +206,7 @@ const specs = {
   },
   sfBinary: {
     is: Formats.isSfBinary, assert: Formats.assertSfBinary, error: Formats.InvalidSfBinaryError, format: "sf-binary",
-    reasons: ["invalid-character", "missing"],
+    reasons: ["invalid-character", "invalid-value", "missing"],
     parts: ["byte sequence"],
     alphabet: ":aZ0+/=-",
     seeds: [":aGVsbG8=:", "::", ":YQ==:"]
@@ -521,6 +521,8 @@ describe("What's wrong and where", () => {
     [Formats.assertMediaRange, "text/html ", { reason: "invalid-character", part: "subtype", start: 9, end: 10 }],
     [Formats.assertMediaRange, "text/html;charset = utf-8", { reason: "invalid-character", part: "parameter name", start: 17, end: 18 }],
     [Formats.assertMediaRange, "a/b;c=\"d", { reason: "missing", part: "parameter value", start: 8, end: 8, message: `Invalid media-range: a/b;c="d — it has no closing double quote, at 8` }],
+    [Formats.assertSfBinary, ":A:", { reason: "invalid-value", part: "byte sequence", start: 1, end: 2 }],
+    [Formats.assertSfBinary, ":YQ===:", { reason: "invalid-value", part: "byte sequence", start: 3, end: 6 }],
     [Formats.assertSfBinary, ":a b:", { reason: "invalid-character", part: "byte sequence", start: 2, end: 3, message: `Invalid sf-binary: :a b: — " " isn't allowed in the byte sequence, at 2; base64 has letters, digits, "+", "/", and "=" at the end` }],
     [Formats.assertSfBinary, ":a=b:", { reason: "invalid-character", part: "byte sequence", start: 3, end: 4, message: `Invalid sf-binary: :a=b: — "b" isn't allowed in the byte sequence, at 3; "=" can only be at the end` }],
     [Formats.assertSfBoolean, "?2", { reason: "invalid-character", part: "boolean", start: 1, end: 2, message: `Invalid sf-boolean: ?2 — "2" isn't allowed after "?", at 1; it must be "0" or "1"` }],

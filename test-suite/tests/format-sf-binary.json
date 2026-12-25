@@ -75,6 +75,36 @@
                     "valid": true
                 },
                 {
+                    "description": "incomplete base64 quantum",
+                    "data": ":A:",
+                    "valid": false
+                },
+                {
+                    "description": "incomplete final base64 quantum",
+                    "data": ":AAAAA:",
+                    "valid": false
+                },
+                {
+                    "description": "padding without base64 data",
+                    "data": ":=:",
+                    "valid": false
+                },
+                {
+                    "description": "excess base64 padding",
+                    "data": ":YQ===:",
+                    "valid": false
+                },
+                {
+                    "description": "three base64 characters without padding",
+                    "data": ":YWJ:",
+                    "valid": true
+                },
+                {
+                    "description": "base64 with non-zero pad bits",
+                    "data": ":YR==:",
+                    "valid": true
+                },
+                {
                     "description": "= before the end of the base64",
                     "data": ":a=b:",
                     "valid": false
